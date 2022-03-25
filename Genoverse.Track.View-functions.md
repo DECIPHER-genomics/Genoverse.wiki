@@ -1,5 +1,19 @@
 The following are functions that exist in the `Genoverse.Track.View` object. Any of these can have [before/after hooks](./Hooks) added to them unless otherwise specified, or be overwritten by supplying them as properties in configuration.
 
+The following is a list of order of operations, where one of the functions documented below is called by another:
+
+* [`view.positionFeatures`](#viewpositionfeaturesfeatures-params)
+  * [`view.positionFeature`](#viewpositionfeaturefeature-params)
+    * [`view.bumpFeature`](#viewbumpfeaturebounds-feature-scale-tree)
+* [`view.draw`](#viewdrawfeatures-featurecontext-labelcontext-scale)
+  * [`view.drawFeature`](#viewdrawfeaturefeature-featurecontext-labelcontext-scale)
+    * [`view.setFeatureColor`](#viewsetfeaturecolorfeature)
+    * [`view.drawSubFeatures`](#viewdrawsubfeaturesfeature-featurecontext-labelcontext-scale)
+    * [`view.truncateForDrawing`](#viewtruncatefordrawingfeature)
+    * [`view.drawLabel`](#viewdrawlabelfeature-labelcontext-scale)
+      * [`view.setLabelColor`](#viewsetlabelcolorfeature)
+    * [`view.decorateFeature`](#viewdecoratefeaturefeature-featurecontext-scale)
+
 #### view.setDefaults()
 > Sets initial properties of the instance. Does not have before/after hooks.
 
