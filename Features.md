@@ -70,11 +70,12 @@ A feature is represented by a JavaScript object with the following properties:
 ## Other properties used in drawing a feature
 
 #### subFeatures
-> A feature can be split into sub features, for example exons in a transcript. If this is the case, `feature.subFeatures` should be an array of feature-like objects (i.e. using the properties documented on this page) whose `start` and `end` are within the bounds of the `feature`'s `start` and `end`. 
+> A feature can be split into sub features, for example exons in a transcript. If this is the case, `feature.subFeatures` should be an array of feature-like objects (i.e. using the properties documented on this page) whose `start` and `end` are within the bounds of the `feature`'s `start` and `end`. `feature.subFeatures` gets sorted from lowest to highest `start`.
 >
 > Sub features should not have a `height` greater than their feature's `height`, but can have one which is smaller.
 > 
-> Sub features are joined together according to the [`track.subFeatureJoinStyle`](./Track-configuration#subfeaturejoinstyle-default-false) setting.
+> Sub features are drawn within the bounds of the `feature`, vertically-aligned on its midpoint (i.e. if `feature.height` = 10 and `subFeature.height` = 6, the sub feature will be drawn from 2px below the top of the feature to 2px above its bottom: the middle 6px), and are visually are joined together according to the [`track.subFeatureJoinStyle`](./Track-configuration#subfeaturejoinstyle-default-false) setting.
+>
 
 #### joinColor
 > An HTML color code to be used when drawing the feature's sub feature joins, if it has [`subFeatures`](#subfeatures), and [`track.subFeatureJoinStyle`](./Track-configuration#subfeaturejoinstyle-default-false) is not `false`.
