@@ -83,6 +83,8 @@ The following are functions that exist in the `Genoverse.Track.View` object. Any
 >
 > Calls [`view.drawLabel`](#viewdrawlabelfeature-labelcontext-scale) if the feature has a label and [`labels`](./Track-configuration#labels-default-true) are being displayed.
 >
+> Calls [`view.drawSubFeatures`](#viewdrawsubfeaturesfeature-featurecontext-labelcontext-scale) if [`feature.subFeatures`](./Features#subfeatures) is present.
+>
 > Calls [`view.decorateFeatures`](#viewdecoratefeaturefeature-featurecontext-scale) if `feature.decorations` is present.
 > 
 > Argument | Type | Description
@@ -99,6 +101,16 @@ The following are functions that exist in the `Genoverse.Track.View` object. Any
 > --- | --- | ---
 > feature | Object | The feature whose label will be drawn
 > labelContext | [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) | The rendering context for the canvas on which the label will be drawn
+> scale | Float | The scale for the image being drawn
+
+#### view.drawSubFeatures(feature, featureContext, labelContext, scale)
+> Uses the [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) to draw a feature's [`subFeatures`](./Features#subfeatures) on the `featureContext` canvas.
+>
+> Argument | Type | Description
+> --- | --- | ---
+> feature | Object | The feature whose sub-features will be drawn
+> featureContext | [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) | The rendering context for the canvas on which the sub-features will be drawn
+> labelContext | [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) | The rendering context for the canvas on which the sub-features' labels will be drawn. Different from `featureContext` if [`labels = "separate"`](./Track-configuration#labels-default-true).
 > scale | Float | The scale for the image being drawn
 
 #### view.setFeatureColor(feature)
