@@ -28,7 +28,7 @@ The following are functions that exist in the `Genoverse.Track.Model` object. An
 > url | String or `undefined` | The URL to parse. Defaults to the [`url`](./Track-configuration#url-default-undefined) property
 
 #### model.getData(chr, start, end [, done ])
-> Makes [jQuery.ajax](http://api.jquery.com/jQuery.ajax/#jQuery-ajax-settings) request(s) to get data for the given genomic region (multiple requests may be made if [`dataRequestLimit`](./Track-configuration#datarequestlimit-default-undefined) is set.
+> Makes [jQuery.ajax](http://api.jquery.com/jQuery.ajax/#jQuery-ajax-settings) GET request(s) to get data for the given genomic region (multiple requests may be made if [`dataRequestLimit`](./Track-configuration#datarequestlimit-default-undefined) is set.
 >
 > Returns a [jQuery deferred object](http://api.jquery.com/category/deferred-object/) which is resolved when all of the jQuery.ajax requests are complete.
 > 
