@@ -73,6 +73,8 @@ The following are properties for `Genoverse.Track` and its MVC components. These
 
 ## Fetching data
 
+These options are used by [`Track.Model.getData`](./Genoverse.Track.Model-functions#modelgetdatachr-start-end--done-) to make HTTP GET requests for track data when the browser is rendered or the position changes.
+
 #### url (default `undefined`)
 > The URL template used to fetch data from a server. Can contain placeholders for `__ASSEMBLY__`, `__CHR__`, `__START__`, and `__END__`, for example
 > ```
