@@ -1,6 +1,6 @@
 In Genoverse, a "feature" is anything to be drawn by a track - genes, variants, etc. 
 
-By default, features are drawn as rectangles, but custom `Genoverse.Track.View` extensions can change this.
+By default, features are drawn as rectangles, but the use of [`subFeatures`](#subfeatures) or custom [`Genoverse.Track.View`](./Genoverse.Track.View-functions) extensions can change this.
 
 A feature is represented by a JavaScript object with the following properties:
 
@@ -76,6 +76,7 @@ A feature is represented by a JavaScript object with the following properties:
 > 
 > Sub features are drawn within the bounds of the `feature`, vertically-aligned on its midpoint (i.e. if `feature.height` = 10 and `subFeature.height` = 6, the sub feature will be drawn from 2px below the top of the feature to 2px above its bottom: the middle 6px), and are visually are joined together according to the [`track.subFeatureJoinStyle`](./Track-configuration#subfeaturejoinstyle-default-false) setting.
 >
+> Note that sub features do not get [bumped](./Genoverse.Track.View-functions#viewbumpfeaturebounds-feature-scale-tree) within a feature.
 
 #### joinColor
 > An HTML color code to be used when drawing the feature's sub feature joins, if it has [`subFeatures`](#subfeatures), and [`track.subFeatureJoinStyle`](./Track-configuration#subfeaturejoinstyle-default-false) is not `false`.
